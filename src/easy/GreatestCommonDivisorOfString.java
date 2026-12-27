@@ -16,7 +16,7 @@ public class GreatestCommonDivisorOfString {
             return "";
         }
 
-        return str1.substring(0, gcd(string1Length, string2Length));
+        return str1.substring(0, findGcd(string1Length, string2Length));
     }
 
     public static int gcd(int a, int b) {
@@ -25,6 +25,16 @@ public class GreatestCommonDivisorOfString {
         }
 
         return gcd(b, a % b);
+    }
+
+    static int findGcd(int a, int b) {
+        while (b != 0) {
+            int remind = a % b;
+            a = b;
+            b = remind;
+        }
+
+        return a;
     }
 //    public static String gcdOfStrings(String str1, String str2) {
 //
